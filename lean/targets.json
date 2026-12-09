@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-234524-99B5-BunthPitrikTitkosVirosztekWassersteinComplexityConvexity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal H=\\mathbb C^d$ be a nonzero finite-dimensional Hilbert space and let $A=(A_j)_{j=1}^k$ be any finite family of Hermitian observables on $\\mathcal H$. For density matrices $\\rho,\\omega$, let $\\mathcal C(\\rho,\\omega)$ be the set of density matrices $\\Pi$ on $\\mathcal H\\otimes\\mathcal H^*$ with $\\operatorname{tr}_{\\mathcal H^*}\\Pi=\\omega$ and $\\operatorname{tr}_{\\mathcal H}\\Pi=\\rho^{\\mathsf T}$. With $B_j=A_j\\otimes I-I\\otimes A_j^{\\mathsf T}$, define\n\n$$D_A^2(\\rho,\\omega)=\\inf_{\\Pi\\in\\mathcal C(\\rho,\\omega)}\\sum_{j=1}^k\\operatorname{tr}(B_j\\Pi B_j),\\qquad\nd_A(\\rho,\\omega)=\\sqrt{D_A^2(\\rho,\\omega)-\\tfrac12\\bigl(D_A^2(\\rho,\\rho)+D_A^2(\\omega,\\omega)\\bigr)}.$$\n\nFor a completely positive trace-preserving complex-linear map $\\Phi$ on matrices on $\\mathcal H$, equation (37) defines its Wasserstein complexity by $C_W(\\Phi)=\\max_\\rho d_A(\\rho,\\Phi(\\rho))$, where $\\rho$ ranges over all density matrices. Is $C_W$ convex on channels for every such $\\mathcal H$ and $A$? That is, for any two such channels $\\Phi_1,\\Phi_2$ and every real $s\\in[0,1]$, does\n\n$$C_W\\bigl(s\\Phi_1+(1-s)\\Phi_2\\bigr)\\le s C_W(\\Phi_1)+(1-s)C_W(\\Phi_2)$$\n\nhold?",
+          "title": "Convexity of Wasserstein complexity for quantum channels",
+          "value": "Convexity would bound the complexity of a probabilistic mixture of quantum channels by the weighted mean of the individual complexities."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal H=\\mathbb C^d$ 为非零有限维复希尔伯特空间，$A=(A_j)_{j=1}^k$ 为其上任意有限族厄米可观测量。对密度矩阵 $\\rho,\\omega$，令 $\\mathcal C(\\rho,\\omega)$ 为 $\\mathcal H\\otimes\\mathcal H^*$ 上满足 $\\operatorname{tr}_{\\mathcal H^*}\\Pi=\\omega$ 与 $\\operatorname{tr}_{\\mathcal H}\\Pi=\\rho^{\\mathsf T}$ 的密度矩阵 $\\Pi$ 的集合。令 $B_j=A_j\\otimes I-I\\otimes A_j^{\\mathsf T}$，并定义\n\n$$D_A^2(\\rho,\\omega)=\\inf_{\\Pi\\in\\mathcal C(\\rho,\\omega)}\\sum_{j=1}^k\\operatorname{tr}(B_j\\Pi B_j),\\qquad\nd_A(\\rho,\\omega)=\\sqrt{D_A^2(\\rho,\\omega)-\\tfrac12\\bigl(D_A^2(\\rho,\\rho)+D_A^2(\\omega,\\omega)\\bigr)}.$$\n\n对 $\\mathcal H$ 上矩阵的完全正保迹复线性映射 $\\Phi$，式 (37) 将其 Wasserstein 复杂度定义为 $C_W(\\Phi)=\\max_\\rho d_A(\\rho,\\Phi(\\rho))$，其中 $\\rho$ 遍历全部密度矩阵。对任意这样的 $\\mathcal H$ 和 $A$，$C_W$ 在量子通道上是否为凸函数？判断下式是否对任意两个这样的通道 $\\Phi_1,\\Phi_2$ 以及每个实数 $s\\in[0,1]$ 成立。\n\n$$C_W\\bigl(s\\Phi_1+(1-s)\\Phi_2\\bigr)\\le s C_W(\\Phi_1)+(1-s)C_W(\\Phi_2)$$",
+          "title": "量子通道的 Wasserstein 复杂度是否为凸函数",
+          "value": "若凸性成立，量子通道概率混合后的复杂度就可由各通道复杂度的加权平均值控制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gergely Bunth",
+          "József Pitrik",
+          "Tamás Titkos",
+          "Dániel Virosztek"
+        ],
+        "locator": "§5.1, p. 18, final sentence, “We note that whether the Wasserstein complexity (37) is convex or not is an open question.” Equation (37) is on p. 17. The definitions are equations (7), (10), and (13) on pp. 4–6.",
+        "path": "README.md",
+        "prior_credit": "Bunth, Pitrik, Titkos, and Virosztek define the complexity in equation (37) and pose the convexity question in §5.1. TrureTuring supplies a formal refutation of universal channel convexity using Pauli observables on a qubit.",
+        "revision": "ae1a094816a25e6257ab11c05d12c3d358f72c5d",
+        "sha256": "70e1afd3ce142afb13f27e0321d84d1a388c33c51b0db6aabb17e83f61b995de"
+      },
+      "state": "preparing",
+      "target_digest": "d5ffa721a5a5110c62ccc820f7a127230a96f0dcbff2338b9dc4a71ee6be0c1c"
+    }
+  }
 }
