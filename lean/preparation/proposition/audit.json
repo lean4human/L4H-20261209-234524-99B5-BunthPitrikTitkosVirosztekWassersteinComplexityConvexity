@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The manuscript starts with d positive. The added d = 0 case is vacuous as a state domain and gives zero complexity, while k = 0 yields zero cost from the empty sum.",
+      "clause": "observable-domain",
+      "conclusion": "The convexity judgment applies for each fixed family and dimension throughout the channel and weight quantifiers.",
+      "definitions": "Fin d indexes a basis of the complex Hilbert space and the condition IsHermitian encodes self-adjoint observables, with Fin k reindexing the paper’s finite family.",
+      "dependencies": "The matrix model uses complex entries and the standard orthonormal basis. Fin k supplies the finite index set for the observable sum.",
+      "hypotheses": "Each observable is Hermitian. Every state has finite energy for a finite family of finite-dimensional matrices.",
+      "nonvacuity": "A one-dimensional system has a trace-one state, and the three Pauli matrices on a two-dimensional system give a nonconstant Hermitian family.",
+      "quantifiers": "The target quantifies over both the dimension d and family size k, then over every function from Fin k to the matrices in that dimension.",
+      "scope_and_credit": "The family is the one used in the paper’s definition of channel complexity. The finite-dimensional matrix setting includes the Pauli qubit family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient and pure states are included. In dimension zero, the trace is zero and a state cannot satisfy the trace-one equation.",
+      "clause": "density-matrix",
+      "conclusion": "The same normalization enters both the channel input range in CW and the admissibility of couplings.",
+      "definitions": "The Lean conjunction uses positive semidefiniteness and trace exactly one, the matrix form of a positive trace-one operator.",
+      "dependencies": "The state predicate uses Mathlib’s PosSemidef and trace on the chosen finite index type.",
+      "hypotheses": "Finite-dimensional matrices are trace class. A complex matrix must satisfy both parts of IsState to qualify.",
+      "nonvacuity": "For d positive a basis rank-one projector is positive semidefinite and has trace one.",
+      "quantifiers": "The predicate applies to every square matrix on a finite index type, for the system itself and for the system paired with its dual.",
+      "scope_and_credit": "This clause follows the authors’ use of S(H) for the state space and represents it uniformly for both relevant carriers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same marginal conditions apply to equal states and to pure states. The pure-marginal case is included in the general set.",
+      "clause": "dual-couplings",
+      "conclusion": "The set defined by these three conditions supplies the feasible couplings for the cost infimum.",
+      "definitions": "The sums over the second and first indices are the partial traces over the dual and system respectively. The dual uses the ordinary transpose.",
+      "dependencies": "The basis on the dual factor identifies the transpose in Eq. (7) with Matrix.transpose and the partial traces with finite matrix-entry sums.",
+      "hypotheses": "The joint matrix must itself be a state. Its right-factor trace is exactly the output omega and its left-factor trace is the input rho transposed.",
+      "nonvacuity": "For any valid rho and omega, omega tensored with the transpose of rho gives a feasible product coupling.",
+      "quantifiers": "The set ranges over all joint matrices on Fin d × Fin d for each ordered pair of input and output density matrices.",
+      "scope_and_credit": "The order of the two factors and the transpose are those of the De Palma–Trevisan convention that Bunth and coauthors adopt in Eq. (7).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For equal states the same cost occurs in all three terms and the radicand is zero. An empty observable family gives an empty sum of zero.",
+      "clause": "cost-and-divergence",
+      "conclusion": "D2 models the squared transport infimum and divergence models the self-cost-corrected quantity used in the channel objective.",
+      "definitions": "Each summand uses B_j on both sides of Pi. The divergence takes the square root after subtracting one half of the sum of the two squared self-costs.",
+      "dependencies": "The finite tensor products, matrix multiplication and real-part map encode Eq. (10). The source inequality (12) ensures that Real.sqrt is used on a nonnegative value.",
+      "hypotheses": "Hermiticity of the observables makes each B_j Hermitian and each B_j Pi B_j positive semidefinite on admissible couplings. The trace is real.",
+      "nonvacuity": "The product coupling makes the feasible set nonempty. Its compactness and continuity of the trace cost give a finite infimum attained on the set.",
+      "quantifiers": "For every pair of states the cost sums over all observable indices and takes the infimum over every coupling of that pair.",
+      "scope_and_credit": "The cost and correction are the formulas used by the paper. The correction agrees with the modified divergence attributed there to De Palma and Trevisan.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ancillary dimension zero imposes a trivial positivity condition. Real weights in the unit interval give a mixture that remains completely positive and trace preserving.",
+      "clause": "channel",
+      "conclusion": "Taking ancillary dimension one gives positivity and, with trace preservation, ensures that each density matrix is sent to a density matrix.",
+      "definitions": "The matrix-unit tensor product and index reordering give Phi tensor identity on the system and ancilla. Trace preservation is stated for every matrix.",
+      "dependencies": "Standard matrix units and tensor-product linear maps identify the amplified map with the usual finite-dimensional complete positivity test.",
+      "hypotheses": "Each of the two maps satisfies complete positivity and trace preservation in the same dimension, and complex linearity is enforced by the map type.",
+      "nonvacuity": "The identity map and unitary conjugations supply concrete completely positive trace-preserving channels in positive dimensions.",
+      "quantifiers": "A channel is a complex-linear endomorphism of the dimension-d matrix space. Complete positivity quantifies over every finite ancillary dimension and every positive semidefinite input to the amplified map.",
+      "scope_and_credit": "The authors use the term quantum channel for the map in Eq. (37). The frozen manuscript spells out its finite-dimensional CPTP interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 0 the supremum uses Mathlib’s empty-set real value zero. At the identity channel in positive dimension the objective is zero by the self-cost correction.",
+      "clause": "channel-complexity",
+      "conclusion": "The supremum of this continuous function over the state space equals the maximum in Eq. (37). The channel input is the first argument of divergence.",
+      "definitions": "CW is the real supremum of the set of divergence values d_A(rho, Phi(rho)) and keeps the same observable family in both arguments.",
+      "dependencies": "The equality between max and sSup uses finite-dimensional continuity of the optimal coupling cost as the marginals vary, continuity of the square root and continuity of the channel.",
+      "hypotheses": "For a CPTP map every chosen input and its channel output are states. In positive dimension the input state space is compact and nonempty, and the finite-dimensional divergence is continuous.",
+      "nonvacuity": "For positive d the density matrices include a rank-one state. For any fixed family the coupling cost and divergence are finite and the objective is bounded.",
+      "quantifiers": "For every chosen observable family and channel, the objective ranges over all density matrices on its input system.",
+      "scope_and_credit": "Equation (37) defines the complexity in terms of the quadratic divergence. The fixed TrureTuring declaration uses the same supremum formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weights zero and one are both included and give equality. A strict violation at an admissible interior weight suffices to negate the universal proposition.",
+      "clause": "convexity-assertion",
+      "conclusion": "The target asserts that the complexity of the mixture is at most the corresponding weighted sum of the two complexities.",
+      "definitions": "Real scalar multiplication and addition form the mixture s Phi1 + (1 − s) Phi2, retaining the same fixed observable family for each occurrence of CW.",
+      "dependencies": "The inequality uses the same CW on the mixture and on the endpoints. The triangle inequality and metric definiteness are absent from the hypotheses of the frozen target.",
+      "hypotheses": "The only channel hypotheses are complete positivity and trace preservation, with the two closed-interval constraints on the real mixture weight.",
+      "nonvacuity": "Identity channels and s = 1/2 give admissible data. The pinned result uses admissible unitary qubit channels at that weight.",
+      "quantifiers": "For every dimension and observable family satisfying the Hermitian condition, the proposition ranges over every pair of same-dimension CPTP maps and all real s with zero ≤ s ≤ one.",
+      "scope_and_credit": "Bunth, Pitrik, Titkos and Virosztek pose the convexity question. TrureTuring supplies a later formal negation of this universal direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If d is zero, every matrix has trace zero and CW sees the empty value set. If the radicand is zero, Real.sqrt returns zero.",
+      "clause": "finite-dimensional-conventions",
+      "conclusion": "The source numerical values agree with Lean’s divergence and supremum in positive dimension. The zero-dimensional extension contributes only the equality zero ≤ zero.",
+      "definitions": "An orthonormal basis induces a dual basis for ordinary matrix transpose. The radicand is the cross cost less the mean of the squared self-costs.",
+      "dependencies": "Mathlib provides the real supremum of the empty set and the real square root. Finite-dimensional matrix coordinates implement the basis convention in Eq. (7).",
+      "hypotheses": "Equation (12) ensures nonnegativity for finite-energy states, a condition automatic for these finite matrices. The finite positive-dimensional maximum requires no extra state hypothesis.",
+      "nonvacuity": "A positive-dimensional identity channel on any rank-one state supplies an example in which the state constraint holds and the radicand is exactly zero.",
+      "quantifiers": "The transpose convention applies to each input or observable on the dual factor, and the supremum applies to each family and channel on its specified dimension.",
+      "scope_and_credit": "The nonnegative radicand follows from the paper. The zero-dimensional extension follows the fixed upstream formal convention stated in the manuscript.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ca99563bcec95079560de5b4aa2c2d7d38eadd127e560d9d44d487d188580640",
+  "repository": "lean4human/L4H-20261209-234524-99B5-BunthPitrikTitkosVirosztekWassersteinComplexityConvexity",
+  "reviewer_operation": "site-review-PrfDMI8FH2yBxwxhUHtWND8xpN8i9cRU3MXuJM2L1gA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement is the full finite-dimensional convexity question from the last sentence of §5.1. The clauses account for the paper’s state space, both ordered marginals and the dual transpose, the quadratic transport infimum, both self-costs and the square root, complete positivity and trace preservation, all input states in Eq. (37), all admissible real weights, and the upper bound on the complexity of the mixture. The assumptions record the nonnegativity from Eq. (12) and the real-supremum extension at dimension zero. The two-dimensional Pauli setting is part of the same universal target.",
+  "source_digest": "70e1afd3ce142afb13f27e0321d84d1a388c33c51b0db6aabb17e83f61b995de",
+  "target_id": "proposition"
+}
