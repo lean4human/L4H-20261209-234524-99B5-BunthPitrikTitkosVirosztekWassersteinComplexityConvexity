@@ -24,6 +24,30 @@
           "value": "若凸性成立，量子通道概率混合后的复杂度就可由各通道复杂度的加权平均值控制。"
         }
       },
+      "review": {
+        "boundary_cases": "Weights zero and one give equality. An empty observable family yields zero cost. In dimension zero the state space is empty and Lean assigns complexity zero to every map.",
+        "correspondence": {
+          "conclusion": "The complexity of the convex mixture is bounded above by the same convex mixture of individual complexities for the fixed observable family.",
+          "correspondence": "Equation (7) supplies the ordered marginals, (10) the cost infimum, (12) the radicand sign, (13) the divergence and (37) the maximum over input states. These are represented by the named definitions in Target.lean.",
+          "definitions": "The manuscript and Lean agree on the density-matrix domain, dual marginal constraints, squared observable cost, subtraction of both self-costs, and the supremum over channel input states.",
+          "hypotheses": "The hypotheses are complex linearity, complete positivity and trace preservation of the two channels, Hermiticity of every observable and inclusion of the real weight in the closed unit interval.",
+          "reviewer": "site-review-PrfDMI8FH2yBxwxhUHtWND8xpN8i9cRU3MXuJM2L1gA",
+          "scope": "The frozen matrix statement covers all positive finite dimensions and includes the harmless empty dimension by the real-supremum convention. The source leaves the channel convexity question open at its cited version.",
+          "source_statement": "The final sentence of §5.1 on page 18 asks whether the Wasserstein complexity of Eq. (37) is convex. The frozen target states the positive universal convexity assertion in finite dimensions."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite matrices, tensor products, real square roots and extrema. The source uses the positivity bound (12) and the finite-dimensional maximum agrees with the real supremum by compactness and continuity.",
+        "domains": "Matrices are complex and indexed by Fin d, the observables by Fin k, the joint state by the product index and the weight by the real numbers. CPTP tests positivity at every finite ancillary dimension.",
+        "evidence": {
+          "audit_sha256": "89edf0b2af74d5eecdfe66efb6376d60823e25655b410aa2503b4c355bfafe63",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ca99563bcec95079560de5b4aa2c2d7d38eadd127e560d9d44d487d188580640"
+        },
+        "nonvacuity": "A rank-one density matrix exists in every positive dimension, and the product state gives a coupling for each pair of states. Identity and unitary conjugation maps supply channels.",
+        "preparer": "site-publication-ae1a094816a25e6257ab11c05d12c3d358f72c5d",
+        "reviewer": "site-review-PrfDMI8FH2yBxwxhUHtWND8xpN8i9cRU3MXuJM2L1gA",
+        "source_sha256": "70e1afd3ce142afb13f27e0321d84d1a388c33c51b0db6aabb17e83f61b995de",
+        "target_digest": "d5ffa721a5a5110c62ccc820f7a127230a96f0dcbff2338b9dc4a71ee6be0c1c"
+      },
       "source": {
         "authors": [
           "Gergely Bunth",
@@ -37,7 +61,7 @@
         "revision": "ae1a094816a25e6257ab11c05d12c3d358f72c5d",
         "sha256": "70e1afd3ce142afb13f27e0321d84d1a388c33c51b0db6aabb17e83f61b995de"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d5ffa721a5a5110c62ccc820f7a127230a96f0dcbff2338b9dc4a71ee6be0c1c"
     }
   }
